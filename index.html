@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leadership Training Program</title>
+  <style>
+    :root {
+      --cream: #f7efe3;
+      --beige: #ead7bf;
+      --warm: #d8b894;
+      --brown: #6b4f3a;
+      --dark: #2f261f;
+      --white: #fffaf4;
+      --shadow: 0 18px 45px rgba(92, 67, 46, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 10% 15%, rgba(216, 184, 148, 0.55), transparent 28%),
+        radial-gradient(circle at 90% 20%, rgba(234, 215, 191, 0.9), transparent 24%),
+        linear-gradient(135deg, #fff8ee 0%, var(--cream) 48%, #efe0cd 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 18px;
+    }
+
+    .wrap {
+      width: min(1040px, 100%);
+      background: rgba(255, 250, 244, 0.84);
+      border: 1px solid rgba(107, 79, 58, 0.12);
+      box-shadow: var(--shadow);
+      border-radius: 34px;
+      padding: 38px;
+      animation: rise 0.7s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header { text-align: center; margin-bottom: 30px; }
+
+    .pill {
+      display: inline-flex;
+      background: #f1dec4;
+      color: var(--brown);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.35rem, 5vw, 4.6rem);
+      line-height: 0.96;
+      margin: 0;
+      color: var(--brown);
+      letter-spacing: -2.2px;
+    }
+
+    .subtitle {
+      margin: 18px auto 0;
+      max-width: 660px;
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      line-height: 1.55;
+      color: #6f6258;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 34px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      min-height: 285px;
+      padding: 28px;
+      border-radius: 28px;
+      background: var(--white);
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid rgba(107, 79, 58, 0.12);
+      box-shadow: 0 12px 28px rgba(107, 79, 58, 0.08);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 42px rgba(107, 79, 58, 0.18);
+    }
+
+    .icon {
+      width: 74px;
+      height: 74px;
+      display: grid;
+      place-items: center;
+      border-radius: 24px;
+      background: #f2dfc5;
+      font-size: 2.2rem;
+      margin-bottom: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      color: var(--brown);
+    }
+
+    .card p {
+      margin: 0;
+      color: #6f6258;
+      line-height: 1.55;
+      font-size: 1.02rem;
+    }
+
+    .button {
+      margin-top: auto;
+      align-self: flex-start;
+      display: inline-flex;
+      background: var(--brown);
+      color: #fff8ee;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+    }
+
+    .note {
+      margin-top: 24px;
+      text-align: center;
+      color: #7a6c60;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 760px) {
+      .wrap { padding: 26px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 235px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+    <header>
+      <div class="pill">🌟 Management Training Program</div>
+      <h1>Leadership Training</h1>
+      <p class="subtitle">
+        A class training resource on leadership, influence, teamwork, and helping others work toward a common goal.
+      </p>
+    </header>
+
+    <section class="cards">
+      <a class="card" href="./presentation.html">
+        <div class="icon">🎤</div>
+        <h2>Presentation</h2>
+        <p>Open the interactive slideshow with smooth transitions, visual cards, and reveal-style activities.</p>
+        <span class="button">Open Presentation →</span>
+      </a>
+
+      <a class="card" href="./handout.pdf">
+        <div class="icon">📄</div>
+        <h2>One-Page Handout</h2>
+        <p>View the matching summary sheet with the key points, examples, and leadership takeaway.</p>
+        <span class="button">Open Handout →</span>
+      </a>
+    </section>
+
+    <p class="note">
+      Important: Extract the ZIP first, then open <strong>index.html</strong>.  
+      The links work when <strong>index.html</strong>, <strong>presentation.html</strong>, and <strong>handout.pdf</strong> stay in the same folder.
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Leadership Training Presentation</title>
+<style>
+  :root{
+    --cream:#f8f1e6;
+    --sand:#eadcc7;
+    --latte:#d6bea0;
+    --brown:#5f4631;
+    --brown2:#8a6545;
+    --ink:#2f261f;
+    --soft:#fffaf2;
+    --green:#8b9b7f;
+    --gold:#c69c5b;
+    --shadow:0 18px 50px rgba(95,70,49,.18);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top left, #fff9ef 0, var(--cream) 38%, #efe0ca 100%);
+    color:var(--ink);
+    overflow:hidden;
+  }
+  .deck{height:100vh;width:100vw;position:relative;}
+  .slide{
+    position:absolute; inset:0; padding:54px 70px 62px;
+    display:flex; opacity:0; transform:translate3d(0,28px,0) scale(.975);
+    filter:blur(8px); pointer-events:none; z-index:0;
+    transition:opacity .72s cubic-bezier(.22,.61,.36,1), transform .72s cubic-bezier(.22,.61,.36,1), filter .72s cubic-bezier(.22,.61,.36,1);
+  }
+  .slide.active{opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); pointer-events:auto; z-index:2;}
+  .slide.leaving{opacity:0; transform:translate3d(0,-18px,0) scale(.99); filter:blur(8px); z-index:1;}
+  .slide-inner{width:100%;height:100%;display:grid;gap:28px;align-items:center;}
+  .two-col{grid-template-columns:1.02fr .98fr;}
+  .center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;}
+  h1{font-size:78px;line-height:.96;margin:0;color:var(--brown);letter-spacing:-3px;}
+  h2{font-size:48px;line-height:1.05;margin:0 0 12px;color:var(--brown);letter-spacing:-1.5px;}
+  h3{font-size:30px;margin:0 0 10px;color:var(--brown2);}
+  p{font-size:23px;line-height:1.4;margin:0;color:#4d4035;}
+  .subtitle{font-size:31px;color:#7d5f43;margin-top:18px;}
+  .small{font-size:17px;color:#7b6958;}
+  .tag{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;background:#fff6e9;border:1px solid rgba(95,70,49,.14);border-radius:999px;font-size:17px;color:#7d5f43;box-shadow:0 8px 20px rgba(95,70,49,.08)}
+  .card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;}
+  .card-grid.three{grid-template-columns:repeat(3,1fr);}
+  .card-grid.five{grid-template-columns:repeat(5,1fr);}
+  .card, .reveal-card, .choice{
+    background:rgba(255,250,242,.83); border:1px solid rgba(95,70,49,.15);
+    border-radius:28px; padding:25px; box-shadow:var(--shadow);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .reveal-card, .choice{cursor:pointer; min-height:150px; display:flex; flex-direction:column; justify-content:center;}
+  .reveal-card:hover, .choice:hover{transform:translateY(-6px);box-shadow:0 22px 55px rgba(95,70,49,.22);background:#fffdf8;}
+  .emoji{font-size:52px;display:block;margin-bottom:8px;}
+  .card-title{font-size:26px;font-weight:650;color:var(--brown);}
+  .answer{display:none;margin-top:12px;font-size:18px;line-height:1.35;color:#5d4a3a;}
+  .reveal-card.open .answer, .choice.open .answer{display:block;animation:softPop .28s ease both;}
+  .reveal-card.open, .choice.open{background:#fff8ec;border-color:rgba(198,156,91,.5);}
+  @keyframes softPop{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)}}
+  .big-quote{font-size:44px;line-height:1.15;font-weight:700;color:var(--brown);background:#fff8ec;border-radius:34px;padding:36px;box-shadow:var(--shadow);border:1px solid rgba(95,70,49,.12);}
+  .graphic{
+    min-height:430px;border-radius:42px;background:linear-gradient(145deg,#fff8ec,#e8d4b7);box-shadow:var(--shadow);position:relative;overflow:hidden;border:1px solid rgba(95,70,49,.12);
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(.2px);opacity:.9;}
+  .blob.one{width:240px;height:240px;background:#d9c4a8;right:-50px;top:-50px;}
+  .blob.two{width:190px;height:190px;background:#c8d0b8;left:-45px;bottom:-45px;}
+  .person{position:absolute;width:86px;height:140px;border-radius:50px 50px 22px 22px;background:var(--brown2);bottom:74px;left:50%;transform:translateX(-50%);box-shadow:0 18px 35px rgba(0,0,0,.12);}
+  .person:before{content:"";position:absolute;width:58px;height:58px;border-radius:50%;background:#f1cfa9;top:-45px;left:14px;}
+  .person.lead{height:170px;background:var(--brown);bottom:84px;}
+  .person.small1{left:27%;height:120px;background:#9b7a5d;}
+  .person.small2{left:73%;height:120px;background:#8b9b7f;}
+  .flag{position:absolute;top:78px;right:92px;width:95px;height:70px;background:var(--gold);border-radius:12px 12px 12px 0;box-shadow:0 14px 28px rgba(0,0,0,.12)}
+  .flag:after{content:"";position:absolute;width:7px;height:170px;background:#6d5038;left:0;top:0;border-radius:10px;}
+  .mountain{position:absolute;bottom:0;left:0;width:100%;height:55%;background:linear-gradient(135deg,#bfa787,#e4d1b4);clip-path:polygon(0 100%,30% 38%,47% 62%,66% 24%,100% 100%);}
+  .team-box{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px;}
+  .mini-panel{border-radius:30px;padding:26px;background:#fff8ec;border:1px solid rgba(95,70,49,.12);min-height:230px;box-shadow:var(--shadow)}
+  ul.clean{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px;}
+  ul.clean li{font-size:22px;background:#fffdf8;border-radius:18px;padding:14px 18px;border:1px solid rgba(95,70,49,.1)}
+  .progress-wrap{position:absolute;left:0;right:0;bottom:0;height:9px;background:rgba(95,70,49,.1)}
+  .progress{height:100%;width:0;background:linear-gradient(90deg,var(--brown2),var(--gold));transition:width .35s ease;border-radius:0 10px 10px 0}
+  .nav-hint{position:absolute;bottom:19px;right:28px;font-size:14px;color:#8a735e;background:rgba(255,250,242,.8);padding:8px 12px;border-radius:999px;border:1px solid rgba(95,70,49,.1)}
+  .slide-number{position:absolute;top:22px;right:30px;font-size:14px;color:#8a735e}
+  .soft-list{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+  .pill{font-size:21px;padding:14px 18px;border-radius:999px;background:#fff8ec;border:1px solid rgba(95,70,49,.12);box-shadow:0 8px 18px rgba(95,70,49,.08)}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;width:100%;}
+  .step{background:#fff8ec;border:1px solid rgba(95,70,49,.12);border-radius:28px;padding:22px;text-align:center;min-height:170px;box-shadow:var(--shadow);opacity:.35;transform:translateY(12px);transition:.35s ease;cursor:pointer;}
+  .step.show{opacity:1;transform:translateY(0)}
+  .step .emoji{font-size:44px}
+  .speaker-note{position:absolute;left:28px;bottom:18px;font-size:14px;color:#8a735e;background:rgba(255,250,242,.85);border:1px solid rgba(95,70,49,.1);border-radius:999px;padding:8px 12px;}
+  .activity-timer{font-size:80px;font-weight:750;color:var(--brown);}
+  .split-title{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px;}
+  .check{font-size:32px;color:#6f805e;font-weight:750;}
+  .fade-in{animation:fadeUp .65s ease both;}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:translateY(0)}}
+  @media(max-width:900px){.slide{padding:32px 24px 56px}.two-col,.card-grid,.card-grid.three,.card-grid.five,.steps{grid-template-columns:1fr}h1{font-size:50px}h2{font-size:36px}.graphic{min-height:260px}.nav-hint,.speaker-note{display:none}body{overflow:auto}.deck{height:auto;min-height:100vh}.slide.active{position:relative;min-height:100vh}.card-grid.five{display:grid}.slide{overflow-y:auto}}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide active">
+    <div class="slide-number">1 / 10</div>
+    <div class="slide-inner two-col">
+      <div class="fade-in">
+        <span class="tag">🌟 Management Training Program</span>
+        <h1 style="margin-top:22px">Leadership</h1>
+        <p class="subtitle">Inspiring others to achieve a common goal</p>
+        <div class="soft-list">
+          <span class="pill">Influence</span><span class="pill">Responsibility</span><span class="pill">Growth</span>
+        </div>
+      </div>
+      <div class="graphic" aria-label="friendly leadership illustration">
+        <div class="blob one"></div><div class="blob two"></div><div class="mountain"></div><div class="flag"></div>
+        <div class="person small1"></div><div class="person lead"></div><div class="person small2"></div>
+      </div>
+    </div>
+    <div class="speaker-note">Start with: “When you hear leader, who comes to mind?”</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">2 / 10</div>
+    <div class="slide-inner center">
+      <h2>Warm-Up: Who Counts as a Leader?</h2>
+      <p>Leaders can appear in more places than people expect.</p>
+      <div class="card-grid" style="width:88%;margin-top:20px">
+        <div class="reveal-card"><span class="emoji">👑</span><span class="card-title">A CEO</span><div class="answer">Yes — but a title alone does not make someone a good leader.</div></div>
+        <div class="reveal-card"><span class="emoji">⚽</span><span class="card-title">A team captain</span><div class="answer">Yes — they help organize, motivate, and support teammates.</div></div>
+        <div class="reveal-card"><span class="emoji">🎓</span><span class="card-title">Student council</span><div class="answer">Yes — they represent others and help create change.</div></div>
+        <div class="reveal-card"><span class="emoji">🤝</span><span class="card-title">A helpful friend</span><div class="answer">Yes — leadership can happen without a formal position.</div></div>
+      </div>
+      <div class="big-quote" style="margin-top:22px;font-size:34px;max-width:980px">Leadership is not about a title. It is about influence.</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">3 / 10</div>
+    <div class="slide-inner two-col">
+      <div>
+        <h2>What Is Leadership?</h2>
+        <p class="big-quote" style="font-size:36px;margin-top:22px">Leadership means guiding and influencing people toward a shared goal.</p>
+      </div>
+      <div class="card-grid three">
+        <div class="reveal-card"><span class="emoji">🎯</span><span class="card-title">Direction</span><div class="answer">A leader helps the group understand where they are going.</div></div>
+        <div class="reveal-card"><span class="emoji">🤲</span><span class="card-title">Support</span><div class="answer">A leader notices when people need help and encouragement.</div></div>
+        <div class="reveal-card"><span class="emoji">🚀</span><span class="card-title">Motivation</span><div class="answer">A leader makes people believe the goal is possible.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">4 / 10</div>
+    <div class="slide-inner">
+      <div class="split-title">
+        <div><h2>Why Leadership Matters</h2><p>Leadership changes how a group performs.</p></div>
+        <span class="tag">Compare the difference</span>
+      </div>
+      <div class="team-box">
+        <div class="reveal-card mini-panel">
+          <span class="emoji">😵‍💫</span><span class="card-title">Without Leadership</span>
+          <div class="answer"><ul class="clean"><li>Confusion</li><li>Poor communication</li><li>Missed deadlines</li></ul></div>
+        </div>
+        <div class="reveal-card mini-panel">
+          <span class="emoji">🙌</span><span class="card-title">With Strong Leadership</span>
+          <div class="answer"><ul class="clean"><li>Clear direction</li><li>Better teamwork</li><li>Stronger results</li></ul></div>
+        </div>
+      </div>
+      <div class="big-quote" style="font-size:34px;text-align:center">A leader helps turn “What are we doing?” into “We got this.”</div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">5 / 10</div>
+    <div class="slide-inner center">
+      <h2>Qualities of Great Leaders</h2>
+      <p>Great leaders usually show these qualities in everyday situations.</p>
+      <div class="card-grid five" style="margin-top:24px;width:100%">
+        <div class="reveal-card"><span class="emoji">🗣️</span><span class="card-title">Communication</span><div class="answer">Clearly explains ideas, expectations, and feedback.</div></div>
+        <div class="reveal-card"><span class="emoji">❤️</span><span class="card-title">Empathy</span><div class="answer">Understands how others feel and listens before judging.</div></div>
+        <div class="reveal-card"><span class="emoji">⚖️</span><span class="card-title">Accountability</span><div class="answer">Takes responsibility instead of blaming the team.</div></div>
+        <div class="reveal-card"><span class="emoji">🧠</span><span class="card-title">Decision-Making</span><div class="answer">Chooses a direction when the group is stuck.</div></div>
+        <div class="reveal-card"><span class="emoji">🌟</span><span class="card-title">Confidence</span><div class="answer">Stays calm and helps others trust the plan.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">6 / 10</div>
+    <div class="slide-inner two-col">
+      <div>
+        <h2>Leadership Is Not Just for CEOs</h2>
+        <p>Students use leadership all the time, even when they do not realize it.</p>
+        <div class="soft-list">
+          <span class="pill">School</span><span class="pill">Sports</span><span class="pill">Clubs</span><span class="pill">Friend groups</span>
+        </div>
+      </div>
+      <div class="card-grid">
+        <div class="reveal-card"><span class="emoji">📚</span><span class="card-title">Group Projects</span><div class="answer">Dividing tasks, checking in, and keeping the group on track.</div></div>
+        <div class="reveal-card"><span class="emoji">🏀</span><span class="card-title">Sports Teams</span><div class="answer">Encouraging teammates after mistakes and keeping energy high.</div></div>
+        <div class="reveal-card"><span class="emoji">🎭</span><span class="card-title">Clubs</span><div class="answer">Planning events, sharing ideas, and helping new members feel welcome.</div></div>
+        <div class="reveal-card"><span class="emoji">🏫</span><span class="card-title">School Events</span><div class="answer">Taking initiative instead of waiting for someone else to act.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">7 / 10</div>
+    <div class="slide-inner center">
+      <h2>Scenario: What Would a Leader Do?</h2>
+      <p class="big-quote" style="font-size:34px;max-width:1000px">Your group project is due tomorrow. Two teammates have not finished their work.</p>
+      <div class="card-grid three" style="width:100%;margin-top:20px">
+        <div class="choice"><span class="emoji">😤</span><span class="card-title">A. Do it all yourself</span><div class="answer">This may finish the work, but it creates stress and avoids the real problem.</div></div>
+        <div class="choice"><span class="emoji">🙈</span><span class="card-title">B. Ignore it</span><div class="answer">This usually makes the problem worse and hurts the whole team.</div></div>
+        <div class="choice"><span class="emoji">✅</span><span class="card-title">C. Communicate + organize</span><div class="answer"><span class="check">Best answer.</span><br>Ask what happened, divide what is left, set a quick plan, and support the team.</div></div>
+      </div>
+    </div>
+    <div class="speaker-note">Ask the class to vote before revealing.</div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">8 / 10</div>
+    <div class="slide-inner two-col">
+      <div>
+        <span class="tag">Canadian leadership example</span>
+        <h2 style="margin-top:18px">Terry Fox</h2>
+        <p>He inspired millions through courage, resilience, and purpose.</p>
+        <div class="big-quote" style="font-size:30px;margin-top:22px">Question: What leadership qualities did he show?</div>
+      </div>
+      <div class="card-grid">
+        <div class="reveal-card"><span class="emoji">💪</span><span class="card-title">Perseverance</span><div class="answer">He kept going even when the challenge was extremely difficult.</div></div>
+        <div class="reveal-card"><span class="emoji">🦁</span><span class="card-title">Courage</span><div class="answer">He stood for something bigger than himself.</div></div>
+        <div class="reveal-card"><span class="emoji">✨</span><span class="card-title">Inspiration</span><div class="answer">He motivated people across Canada to care and take action.</div></div>
+        <div class="reveal-card"><span class="emoji">🎯</span><span class="card-title">Purpose</span><div class="answer">He had a clear mission that others could believe in.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">9 / 10</div>
+    <div class="slide-inner center">
+      <h2>How to Become a Better Leader</h2>
+      <p>Leadership improves through small habits, not overnight changes.</p>
+      <div class="steps" style="margin-top:28px">
+        <div class="step"><span class="emoji">👂</span><div class="card-title">Listen</div><div class="answer" style="display:block">Understand people before leading them.</div></div>
+        <div class="step"><span class="emoji">🙋</span><div class="card-title">Take Initiative</div><div class="answer" style="display:block">Start helping without being forced.</div></div>
+        <div class="step"><span class="emoji">🤝</span><div class="card-title">Support Others</div><div class="answer" style="display:block">A leader does not leave people behind.</div></div>
+        <div class="step"><span class="emoji">🌤️</span><div class="card-title">Stay Positive</div><div class="answer" style="display:block">Set the tone when things get stressful.</div></div>
+        <div class="step"><span class="emoji">🔁</span><div class="card-title">Learn</div><div class="answer" style="display:block">Mistakes become lessons, not excuses.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-number">10 / 10</div>
+    <div class="slide-inner center">
+      <h2>Final Takeaway</h2>
+      <div class="big-quote" style="max-width:1000px">A leader is someone who brings out the best in others.</div>
+      <div class="team-box" style="width:86%;margin-top:24px">
+        <div class="card"><span class="emoji">✅</span><span class="card-title">Leadership is...</span><ul class="clean"><li>Influence</li><li>Responsibility</li><li>Growth</li></ul></div>
+        <div class="card"><span class="emoji">🚫</span><span class="card-title">Leadership is not...</span><ul class="clean"><li>Bossing people around</li><li>Having power only</li><li>Doing everything alone</li></ul></div>
+      </div>
+      <p class="subtitle">Questions?</p>
+    </div>
+  </section>
+
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <div class="nav-hint">← → or Space to move • R resets the slide</div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const progress = document.getElementById('progress');
+  let current = -1;
+  function showSlide(i){
+    const next = Math.max(0, Math.min(slides.length-1, i));
+    if(next === current && slides[current].classList.contains('active')){
+      progress.style.width = ((current+1)/slides.length*100) + '%';
+      return;
+    }
+    slides.forEach(s=>s.classList.remove('leaving'));
+    const oldSlide = slides[current];
+    if(oldSlide) oldSlide.classList.add('leaving');
+    current = next;
+    slides.forEach((s, idx)=>s.classList.toggle('active', idx===current));
+    setTimeout(()=>oldSlide && oldSlide.classList.remove('leaving'), 760);
+    progress.style.width = ((current+1)/slides.length*100) + '%';
+  }
+  document.addEventListener('keydown', e=>{
+    if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){ e.preventDefault(); showSlide(current+1); }
+    if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){ e.preventDefault(); showSlide(current-1); }
+    if(e.key.toLowerCase()==='r'){
+      slides[current].querySelectorAll('.open').forEach(el=>el.classList.remove('open'));
+      slides[current].querySelectorAll('.step').forEach(el=>el.classList.remove('show'));
+      stepCounts[current]=0;
+    }
+  });
+  document.querySelectorAll('.reveal-card, .choice').forEach(card=>{
+    card.addEventListener('click', ()=> card.classList.toggle('open'));
+  });
+  const stepCounts = {};
+  document.querySelectorAll('.slide').forEach((slide, slideIndex)=>{
+    slide.addEventListener('click', e=>{
+      const steps = [...slide.querySelectorAll('.step')];
+      if(!steps.length || e.target.closest('.step')) return;
+      stepCounts[slideIndex] = stepCounts[slideIndex] || 0;
+      if(stepCounts[slideIndex] < steps.length){
+        steps[stepCounts[slideIndex]].classList.add('show');
+        stepCounts[slideIndex]++;
+      }
+    });
+    slide.querySelectorAll('.step').forEach(step=>step.addEventListener('click', ()=> step.classList.toggle('show')));
+  });
+  showSlide(0);
+</script>
+</body>
+</html>
